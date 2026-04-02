@@ -1,0 +1,157 @@
+{% extends "base.html" %}
+{% block title %}About — Flask App{% endblock %}
+
+{% block content %}
+<style>
+  .page-header {
+    padding: 5rem 3rem 3rem;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 2rem;
+    flex-wrap: wrap;
+  }
+
+  .page-title {
+    font-family: var(--font-display);
+    font-size: clamp(2.5rem, 6vw, 5rem);
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 1;
+  }
+
+  .page-sub {
+    font-size: 0.8rem;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--border);
+    margin: 3rem;
+  }
+
+  @media (max-width: 640px) {
+    .about-grid { grid-template-columns: 1fr; }
+  }
+
+  .about-block {
+    background: var(--bg);
+    padding: 2.5rem;
+  }
+
+  .about-block:hover { background: var(--surface); }
+
+  .block-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent2);
+    margin-bottom: 1rem;
+  }
+
+  .block-content {
+    font-size: 0.9rem;
+    color: var(--muted);
+    line-height: 1.75;
+  }
+
+  .block-content strong { color: var(--text); font-weight: 400; }
+
+  .stack-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .stack-list li {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+
+  .stack-list li::before {
+    content: '→';
+    color: var(--accent);
+    font-size: 0.7rem;
+  }
+
+  .code-block {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 1.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    line-height: 1.6;
+    color: var(--muted);
+    margin: 3rem;
+  }
+
+  .code-block .kw { color: #c792ea; }
+  .code-block .fn { color: var(--accent); }
+  .code-block .st { color: #c3e88d; }
+  .code-block .cm { color: #546e7a; }
+</style>
+
+<div class="page-header">
+  <h1 class="page-title">About</h1>
+  <span class="page-sub">This project</span>
+</div>
+
+<div class="about-grid">
+  <div class="about-block">
+    <div class="block-label">What is this</div>
+    <div class="block-content">
+      A minimal Flask web app demonstrating routing, Jinja2 template inheritance, and a clean project structure.
+      <strong>Built to be a starting point</strong>, not a framework on top of a framework.
+    </div>
+  </div>
+
+  <div class="about-block">
+    <div class="block-label">Stack</div>
+    <ul class="stack-list">
+      <li>Python 3 — core language</li>
+      <li>Flask — web framework</li>
+      <li>Jinja2 — HTML templating</li>
+      <li>HTML + CSS — no build tools</li>
+    </ul>
+  </div>
+
+  <div class="about-block">
+    <div class="block-label">Project structure</div>
+    <ul class="stack-list">
+      <li><code>app.py</code> — routes &amp; app config</li>
+      <li><code>templates/base.html</code> — shared layout</li>
+      <li><code>templates/index.html</code> — home page</li>
+      <li><code>templates/about.html</code> — this page</li>
+    </ul>
+  </div>
+
+  <div class="about-block">
+    <div class="block-label">How to run</div>
+    <div class="block-content">
+      Install Flask with <strong>pip install flask</strong>, then run <strong>python app.py</strong>. Visit <strong>localhost:5000</strong> in your browser.
+    </div>
+  </div>
+</div>
+
+<div class="code-block">
+  <span class="cm"># app.py — the whole app in 10 lines</span><br>
+  <span class="kw">from</span> flask <span class="kw">import</span> Flask, render_template<br><br>
+  app = <span class="fn">Flask</span>(__name__)<br><br>
+  <span class="kw">@app</span>.route(<span class="st">"/"</span>)<br>
+  <span class="kw">def</span> <span class="fn">home</span>():<br>
+  &nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">return</span> <span class="fn">render_template</span>(<span class="st">"index.html"</span>)<br><br>
+  <span class="kw">if</span> __name__ == <span class="st">"__main__"</span>:<br>
+  &nbsp;&nbsp;&nbsp;&nbsp;app.<span class="fn">run</span>(debug=<span class="kw">True</span>)
+</div>
+{% endblock %}

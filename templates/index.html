@@ -1,0 +1,153 @@
+{% extends "base.html" %}
+{% block title %}Home — Flask App{% endblock %}
+
+{% block content %}
+<style>
+  .hero {
+    padding: 6rem 3rem 4rem;
+    max-width: 900px;
+  }
+
+  .hero-eyebrow {
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent2);
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    display: inline-block;
+    width: 2rem;
+    height: 1px;
+    background: var(--accent2);
+  }
+
+  h1 {
+    font-family: var(--font-display);
+    font-size: clamp(3rem, 7vw, 6rem);
+    font-weight: 800;
+    line-height: 0.95;
+    letter-spacing: -0.04em;
+    margin-bottom: 2rem;
+  }
+
+  h1 span { color: var(--accent); }
+
+  .hero-body {
+    font-size: 1rem;
+    color: var(--muted);
+    line-height: 1.7;
+    max-width: 480px;
+    margin-bottom: 3rem;
+  }
+
+  .btn-group { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+  .btn {
+    display: inline-block;
+    padding: 0.75rem 1.75rem;
+    text-decoration: none;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: all 0.2s;
+    border-radius: 2px;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: #000;
+    font-weight: 400;
+  }
+  .btn-primary:hover { background: #fff; }
+
+  .btn-outline {
+    border: 1px solid var(--border);
+    color: var(--muted);
+  }
+  .btn-outline:hover { border-color: var(--text); color: var(--text); }
+
+  .divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 4rem 3rem;
+  }
+
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    margin: 0 3rem 4rem;
+  }
+
+  .card {
+    background: var(--bg);
+    padding: 2rem;
+    transition: background 0.2s;
+  }
+  .card:hover { background: var(--surface); }
+
+  .card-icon {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .card-title {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    color: var(--text);
+  }
+
+  .card-body {
+    font-size: 0.82rem;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+</style>
+
+<section class="hero">
+  <p class="hero-eyebrow">Python Web Framework</p>
+  <h1>Hello,<br><span>Flask.</span></h1>
+  <p class="hero-body">
+    A lightweight micro-framework for building web apps with Python.
+    Simple by default, powerful when you need it.
+  </p>
+  <div class="btn-group">
+    <a href="/about" class="btn btn-primary">Learn More</a>
+    <a href="https://flask.palletsprojects.com" class="btn btn-outline" target="_blank">Docs ↗</a>
+  </div>
+</section>
+
+<hr class="divider">
+
+<div class="cards">
+  <div class="card">
+    <div class="card-icon">⚡</div>
+    <div class="card-title">Lightweight</div>
+    <div class="card-body">Minimal core, zero boilerplate. Import Flask and you're running in under 10 lines.</div>
+  </div>
+  <div class="card">
+    <div class="card-icon">🔀</div>
+    <div class="card-title">Routing</div>
+    <div class="card-body">Clean URL routing with <code>@app.route()</code> decorators. Dynamic paths, query strings, all handled.</div>
+  </div>
+  <div class="card">
+    <div class="card-icon">🧩</div>
+    <div class="card-title">Templates</div>
+    <div class="card-body">Jinja2 templating with inheritance, loops, conditionals — full Python power in your HTML.</div>
+  </div>
+  <div class="card">
+    <div class="card-icon">🔌</div>
+    <div class="card-title">Extensible</div>
+    <div class="card-body">Huge ecosystem of extensions: SQLAlchemy, Auth, REST APIs, and more. Add what you need.</div>
+  </div>
+</div>
+{% endblock %}
